@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Oferta Powitalna SPINGRANNY</title>
+    <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+    <!-- Czcionka Atma (Google Fonts) + Verdana jako fallback -->
+    <link href="https://fonts.googleapis.com/css2?family=Atma:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Atma', 'Verdana', sans-serif;
+            background-color: #0a0718;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Tło wideo - vid.mp4 */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.65) saturate(1.1);
+        }
+
+        /* Przyciemnienie dla lepszego kontrastu tekstu */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.75) 100%);
+            z-index: -1;
+        }
+
+        /* Główny kontener */
+        .landing-container {
+            max-width: 1300px;
+            width: 90%;
+            margin: 60px auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Logo SVG na górze nad boxem */
+        .logo-wrapper {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .logo-svg {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+            transition: transform 0.3s ease;
+        }
+
+        .logo-svg:hover {
+            transform: scale(1.02);
+        }
+
+        /* Karta oferty powitalnej - tylko bonus, brak innych sekcji */
+        .offer-card {
+            background: rgba(10, 7, 28, 0.65);
+            backdrop-filter: blur(14px);
+            border-radius: 64px;
+            padding: 48px 40px 56px;
+            text-align: center;
+            box-shadow: 0 35px 55px -20px rgba(0,0,0,0.7), inset 0 1px 1px rgba(255,255,255,0.1);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 200, 70, 0.8);
+            box-shadow: 0 40px 65px -12px rgba(0,0,0,0.6);
+        }
+
+        /* Nagłówek OFERTA POWITALNA */
+        .offer-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #ffffff, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-family: 'Atma', 'Verdana', sans-serif;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Kwota bonusu: 22.500 ŻŁ + 350 SPINY */
+        .bonus-highlight {
+            font-size: 4.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 20px 0 8px;
+            background: linear-gradient(125deg, #ffd000, #ffb618);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Atma', 'Verdana', sans-serif;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .bonus-highlight span {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(125deg, #ffd000, #ffb618);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .spiny-text {
+            font-size: 2.3rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #FFD966, #FFA559);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 8px 0 30px;
+            font-family: 'Atma', 'Verdana', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* Przycisk rejestracji - główne CTA */
+        .register-btn {
+            background: linear-gradient(95deg, #ffffff, #ffffff);
+            border: none;
+            padding: 18px 56px;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #1e1a2f;
+            border-radius: 80px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 12px 28px rgba(255, 255, 255, 0.5);
+            font-family: 'Atma', 'Verdana', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: 1.2px;
+        }
+
+        .register-btn i {
+            font-size: 2rem;
+            font-style: normal;
+            font-weight: 900;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(95deg, #FFB347, #F39C12);
+            box-shadow: 0 20px 30px -6px rgba(230,126,34,0.7);
+        }
+
+        /* informacja o bonusie 1:1 */
+        .bonus-footnote {
+            margin-top: 32px;
+            font-size: 0.9rem;
+            opacity: 0.85;
+            background: rgba(0,0,0,0.5);
+            display: inline-block;
+            padding: 6px 24px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        /* brak innych sekcji, tylko oferta powitalna + logo */
+        .additional-info {
+            text-align: center;
+            margin-top: 35px;
+            font-size: 0.75rem;
+            color: #ddd6f0;
+            font-family: 'Atma', 'Verdana', sans-serif;
+        }
+
+        /* Animacje */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsywność */
+        @media (max-width: 780px) {
+            .offer-card {
+                padding: 32px 24px 40px;
+            }
+            .offer-title {
+                font-size: 2rem;
+            }
+            .bonus-highlight {
+                font-size: 2.6rem;
+            }
+            .bonus-highlight span {
+                font-size: 1.8rem;
+            }
+            .spiny-text {
+                font-size: 1.7rem;
+            }
+            .register-btn {
+                font-size: 1.4rem;
+                padding: 14px 36px;
+            }
+            .logo-svg {
+                max-width: 170px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .offer-title {
+                font-size: 1.6rem;
+            }
+            .bonus-highlight {
+                font-size: 2rem;
+            }
+            .bonus-highlight span {
+                font-size: 1.4rem;
+            }
+            .spiny-text {
+                font-size: 1.3rem;
+            }
+            .register-btn {
+                font-size: 1.2rem;
+                padding: 10px 28px;
+                gap: 8px;
+            }
+            .offer-card {
+                border-radius: 48px;
+                padding: 28px 18px 34px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WIDEO W TLE: vid.mp4 (zapętlone, automatyczne odtwarzanie) -->
+    <video class="video-background" autoplay loop muted playsinline>
+        <source src="vid.mp4" type="video/mp4">
+        Twoja przeglądarka nie obsługuje wideo HTML5.
+    </video>
+    <div class="overlay"></div>
+
+    <div class="landing-container">
+        <!-- LOGO SVG na górze (logo.svg) -->
+        <div class="logo-wrapper">
+            <img src="logo.svg" alt="Logo" class="logo-svg" onerror="this.src='https://placehold.co/400x120?text=LOGO+SVG'; this.onerror=null;">
+        </div>
+
+        <!-- TYLKO OFERTA POWITALNA - 1:1, brak top gier, brak logowania/rejestracji w pasku -->
+        <div class="offer-card">
+            <div class="offer-title">PIERWSZY BONUS OD DEPOZYTU</div>
+            <div class="bonus-highlight">
+                AŻ DO 150%<br>
+                <span>+ 100 darmowych spinów!</span>
+            </div>
+            <!-- Przycisk Zarejestruj się - główny -->
+            <button class="register-btn" id="registerNowBtn">
+                ODBIERZ BONUS
+            </button>
+        </div>
+        <div class="additional-info">
+            * Oferta dostępna jest tylko dla nowych graczy. 18+ *
+        </div>
+    </div>
+
+    <script>
+        // Interakcja - przycisk rejestracji pokazuje informację o bonusie 1:1
+        const registerButton = document.getElementById('registerNowBtn');
+        if (registerButton) {
+            registerButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                // alert potwierdzający ofertę powitalną 1:1
+                alert("✨ REJESTRACJA ✨\n\nOferta powitalna 1:1!\n✅ 100% bonusu do 22.500 zł\n✅ +350 DARMOWYCH SPINÓW\n\nZarejestruj się już teraz i odbierz podwójną wygraną!");
+            });
+        }
+        
+        // Opcjonalnie, jeśli logo.svg się nie załaduje, komunikat w konsoli, ale to nie wpływa na działanie
+        console.log("Landing page z ofertą powitalną — tło wideo vid.mp4, logo.svg, czcionka Atma.");
+    </script>
+</body>
+</html>
